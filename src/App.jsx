@@ -49,15 +49,15 @@ export function App() {
     <main className="page-shell">
       <header className="hero">
         <div className="topline">
-          <p className="brand"><span>5 CARTOONS</span> <b>· THEME MAP</b></p>
+          <p className="brand"><span>6 CARTOONS</span> <b>· THEME MAP</b></p>
           <a className="back-link" href="#themes">选择主题 ↓</a>
         </div>
         <div className="hero-copy">
           <div>
             <p className="hero-kicker">低幼英语动画横向检索</p>
-            <h1>5 部动画 主题分类地图</h1>
+            <h1>6 部动画 主题分类地图</h1>
           </div>
-          <p className="lead">动画名称：<strong>Didi's Day、Yakka Dee、Wow English、Big Muzzy、Little Fox</strong></p>
+          <p className="lead">动画名称：<strong>Didi's Day、Yakka Dee、Peppa Pig、Wow English、Big Muzzy、Little Fox</strong></p>
         </div>
 
         <label className="search-wrap">
@@ -138,7 +138,7 @@ export function App() {
       </section>
 
       <footer className="footer-note">
-        <strong>整理说明：</strong>Didi's Day 的词汇按用户提供的 31 集核心句型提炼；Yakka Dee 依据 155 个原视频文件名；Wow English 依据本地 1–8 季 Unit 主题地图；Big Muzzy 采用 12 集主线加 3 集 Vocabulary Builder；Little Fox 按系列属性与英文标题关键词归类，覆盖 L1–L7，共核对到 930 个 MP4 和 1,006 条可识别标题，其中 76 条仅有字幕文件。文件夹标注合计 1,054 集，另有 48 集在 MP4/SRT 清单中均未发现，因此不作为可用视频展示。一个内容可以同时出现在多个主题中。
+        <strong>整理说明：</strong>Didi's Day 的词汇按用户提供的 31 集核心句型提炼；Yakka Dee 依据 155 个原视频文件名；Wow English 依据本地 1–8 季 Unit 主题地图；Big Muzzy 采用 12 集主线加 3 集 Vocabulary Builder；Little Fox 按系列属性与英文标题关键词归类，覆盖 L1–L7，共核对到 930 个 MP4 和 1,006 条可识别标题，其中 76 条仅有字幕文件。文件夹标注合计 1,054 集，另有 48 集在 MP4/SRT 清单中均未发现，因此不作为可用视频展示。小猪佩奇按英文标题与剧情简介归类，网盘含第1–4季共209个独立视频；标注为“第5季”的文件夹实际是第4季前26集重复内容，已去重。小猪佩奇当前分享未提供字幕，因此未做逐句台词提取。一个内容可以同时出现在多个主题中。
       </footer>
 
       {selected && (() => {
@@ -155,6 +155,7 @@ export function App() {
               <div><dt>短句 / 范围 / 状态</dt><dd>{selected.phrases}</dd></div>
               {selected.availability && <div><dt>资源状态</dt><dd>{selected.availability === "video" ? "MP4 视频可用" : "仅识别到字幕文件，未发现 MP4 视频"}</dd></div>}
               {selected.level && <div><dt>分级 / 系列</dt><dd>{selected.level} · {selected.series}</dd></div>}
+              {selected.summary && <div><dt>剧情简介</dt><dd>{selected.summary}</dd></div>}
               {selected.source && <div><dt>原始位置</dt><dd>{selected.source}</dd></div>}
               <div><dt>所属主题</dt><dd>{selected.themeIds.map((id) => themeById[id]?.label).filter(Boolean).join(" · ")}</dd></div>
             </dl>

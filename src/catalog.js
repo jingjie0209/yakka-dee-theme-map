@@ -1,9 +1,11 @@
 import yakkaCatalog from "./data.json";
 import littleFoxCatalog from "./littlefox-data.json";
+import peppaCatalog from "./peppa-data.json";
 
 export const shows = [
   { id: "didi", name: "Didi's Day", zh: "迪迪狗的一天", age: "约 3 岁+", count: 31, tone: "didi" },
   { id: "yakka", name: "Yakka Dee", zh: "亚克迪", age: "约 2–5 岁", count: 155, tone: "yakka" },
+  { id: "peppa", name: "Peppa Pig", zh: "小猪佩奇", age: "约 3–7 岁", count: 209, summary: "第1–4季 · 209个独立视频", tone: "peppa" },
   { id: "wow", name: "Wow English", zh: "Wow English", age: "约 3–7 岁", count: null, tone: "wow" },
   { id: "muzzy", name: "Big Muzzy", zh: "玛泽的故事", age: "约 4 岁+", count: 15, tone: "muzzy" },
   { id: "littlefox", name: "Little Fox", zh: "小狐狸分级动画", age: "L1–L7", count: 930, summary: "L1–L7 · 930视频 · 1006条索引", tone: "littlefox" },
@@ -19,6 +21,7 @@ export const themeGroups = [
 
 export const themes = [
   { id: "greetings", group: "social", label: "问候与认识", en: "Greetings", note: "Hello、Goodbye、How are you、Nice to meet you" },
+  { id: "christmas", group: "social", label: "圣诞节", en: "Christmas", note: "Christmas、Santa、presents、Christmas show" },
   { id: "manners", group: "social", label: "礼貌与道歉", en: "Manners", note: "Thank you、Sorry、You're welcome" },
   { id: "identity", group: "social", label: "姓名与年龄", en: "Name & Age", note: "What's your name? How old are you?" },
   { id: "love-family", group: "social", label: "家庭与关爱", en: "Family & Love", note: "家庭成员、I love you" },
@@ -204,6 +207,23 @@ const yakkaEntries = yakkaCatalog.map((row) => ({
 
 const themeLabelById = Object.fromEntries(themes.map((theme) => [theme.id, theme.label]));
 
+const peppaEntries = peppaCatalog.map((row) => ({
+  id: row.id,
+  show: "peppa",
+  episode: row.episode,
+  position: `第${row.season}季 · 第${row.episode}集`,
+  title: row.title,
+  subtitle: row.themeIds.map((id) => themeLabelById[id]).filter(Boolean).join(" · "),
+  focus: `标题与剧情主题：${row.themeIds.map((id) => themeLabelById[id]).filter(Boolean).join(" · ")}`,
+  phrases: "MP4 视频可用 · 当前分享未提供字幕 · 未做逐句台词提取",
+  summary: row.summary,
+  availability: row.availability,
+  themeIds: row.themeIds,
+  source: row.source,
+  href: "https://pan.baidu.com/s/1U1GexX211FA3lssDnvQ4sQ?pwd=dnqx",
+  hrefLabel: "打开小猪佩奇网盘分享 ↗",
+}));
+
 const littleFoxEntries = littleFoxCatalog.map((row) => ({
   id: row.id,
   show: "littlefox",
@@ -222,4 +242,4 @@ const littleFoxEntries = littleFoxCatalog.map((row) => ({
   hrefLabel: "打开小狐狸网盘分享 ↗",
 }));
 
-export const entries = [...didiEntries, ...yakkaEntries, ...wowEntries, ...muzzyEntries, ...littleFoxEntries];
+export const entries = [...didiEntries, ...yakkaEntries, ...peppaEntries, ...wowEntries, ...muzzyEntries, ...littleFoxEntries];
